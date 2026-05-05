@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: #e754a3;
+  --color-primary-dark: #be2f7f;
+  --color-soft-bg: #fff9fd;
+  --color-card: rgba(255, 255, 255, 0.9);
+  --color-muted: #fce9f4;
+  --color-border: rgba(217, 117, 174, 0.24);
+  --color-text: #35263a;
+  --color-heading: #24182d;
+  --shadow-soft: 0 24px 60px rgba(165, 90, 137, 0.16);
+  --shadow-card: 0 16px 35px rgba(165, 90, 137, 0.12);
+  --font-body: "Poppins", "Inter", "Segoe UI", sans-serif;
+  --font-content: "Inter", "Poppins", "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Times New Roman", serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-text);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  line-height: 1.65;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(248, 162, 205, 0.25), transparent 38%),
+    radial-gradient(circle at 88% 10%, rgba(167, 213, 255, 0.22), transparent 36%),
+    linear-gradient(135deg, #fdf2f8 0%, #fdf8ff 46%, #e0f2fe 100%);
+  background-attachment: fixed;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.display-font {
+  font-family: var(--font-display), "Times New Roman", serif;
+  color: var(--color-heading);
+  letter-spacing: 0.01em;
+}
+
+p,
+a,
+button,
+input,
+textarea,
+select,
+label,
+li {
+  font-family: var(--font-content), "Segoe UI", sans-serif;
+}
+
+a,
+button,
+input,
+select,
+textarea,
+article {
+  transition: all 0.3s ease;
+}
+
+.icon-pill {
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 20px rgba(165, 90, 137, 0.1);
+}
+
+.display-font {
+  font-family: var(--font-display), "Times New Roman", serif;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+}
+
+.soft-shadow {
+  box-shadow: var(--shadow-soft);
+}
+
+.pink-ring {
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+::selection {
+  background: rgba(231, 84, 163, 0.24);
+  color: #2a1629;
+}
+
+@media (max-width: 768px) {
+  body {
+    background:
+      radial-gradient(circle at 14% 8%, rgba(248, 162, 205, 0.2), transparent 36%),
+      radial-gradient(circle at 92% 2%, rgba(167, 213, 255, 0.2), transparent 34%),
+      linear-gradient(135deg, #fdf2f8 0%, #fdf8ff 42%, #eaf6ff 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
